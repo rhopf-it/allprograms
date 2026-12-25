@@ -103,8 +103,10 @@ class TestLinuxCollectorManagers(unittest.TestCase):
                 return _completed(cmd, 0, apt_out)
             raise AssertionError(f"Unerwarteter Befehl: {cmd}")
 
-        with patch("collectors.linux.shutil.which", side_effect=fake_which), patch(
-            "collectors.linux.subprocess.run", side_effect=fake_run
+        with tempfile.TemporaryDirectory() as empty_dpkg_dir, patch(
+            "collectors.linux.shutil.which", side_effect=fake_which
+        ), patch("collectors.linux.subprocess.run", side_effect=fake_run), patch(
+            "collectors.linux.DPKG_INFO_DIR", Path(empty_dpkg_dir)
         ):
             collector = LinuxCollector()
             apps = collector.collect_apps()

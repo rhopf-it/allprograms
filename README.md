@@ -1,5 +1,7 @@
 ﻿# allprograms
 
+[![Tests](https://github.com/rhopf-it/allprograms/actions/workflows/tests.yml/badge.svg)](https://github.com/rhopf-it/allprograms/actions/workflows/tests.yml)
+
 Desktop- und CLI-Anwendung zur Inventarisierung, Aktualitätsprüfung und Bewertung installierter Programme unter **Windows** und **Linux** – vollständig ohne dauerhafte Admin-/Root-Rechte (`sudo`).
 
 ## Funktionsumfang
